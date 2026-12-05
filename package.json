@@ -1,0 +1,18 @@
+{
+  "name": "aima-ai-session-loadtest",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "test": "playwright test",
+    "smoke": "cross-env STUDENTS=1 SESSION_MINUTES=2 RAMP_UP_SECONDS=0 QUESTIONS_PER_STUDENT=1 playwright test",
+    "report": "node scripts/report.mjs",
+    "load": "playwright test && node scripts/report.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^22.10.0",
+    "cross-env": "^7.0.3",
+    "yaml": "^2.6.1"
+  }
+}

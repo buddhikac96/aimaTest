@@ -1,0 +1,32 @@
+baseUrl: https://qa.aima.dxdydigital.com
+apiUrl: https://backend-qa.aima.dxdydigital.com
+
+courseId: d4734ea0-f3fd-44c9-a1e0-7a758e10cf57
+moduleIndex: 0
+
+credentialsFile: credentials.csv
+students: 30
+
+rampUpSeconds: 60
+sessionMinutes: 10
+statsIntervalSeconds: 5
+
+questionsPerStudent: 1
+questionStartAfterSeconds: 60
+answerTimeoutSeconds: 180
+questions:
+  - What is the difference between IaaS and PaaS?
+  - What does consumption-based pricing mean?
+  - Can you explain the shared responsibility model?
+  - What is the difference between public and private cloud?
+  - What is high availability in the cloud?
+  - What is a hybrid cloud?
+  - Why is scalability important in the cloud?
+  - What is SaaS? Give an example.
+
+leaveMode: close
+
+headless: true
+avatarTimeoutSeconds: 90
+lectureStartTimeoutSeconds: 120
+resultsDir: results
