@@ -1,18 +1,16 @@
 import { defineConfig } from '@playwright/test';
-import { cfg, students } from './src/config';
+import { cfg, assignments } from './src/config';
 
-const sessionMs = cfg.sessionMinutes * 60_000;
 const testTimeout =
   cfg.rampUpSeconds * 1000 +
-  sessionMs +
-  (cfg.avatarTimeoutSeconds + cfg.lectureStartTimeoutSeconds) * 1000 +
-  cfg.answerTimeoutSeconds * 1000 +
-  120_000;
+  cfg.sessionMinutes * 60_000 +
+  (cfg.avatarTimeoutSeconds + cfg.lectureStartTimeoutSeconds + cfg.answerTimeoutSeconds) * 1000 +
+  180_000;
 
 export default defineConfig({
   testDir: './tests',
   fullyParallel: true,
-  workers: Math.max(1, students.length),
+  workers: Math.max(1, assignments.length),
   retries: 0,
   timeout: testTimeout,
   reporter: [['list'], ['html', { open: 'never' }]],

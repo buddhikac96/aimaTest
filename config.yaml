@@ -1,32 +1,76 @@
-baseUrl: https://qa.aima.dxdydigital.com
-apiUrl: https://backend-qa.aima.dxdydigital.com
+environment: singapore
+scenario: I1
 
-courseId: d4734ea0-f3fd-44c9-a1e0-7a758e10cf57
-moduleIndex: 0
+environments:
+  singapore:
+    label: Singapore
+    baseUrl: https://qa.aima.dxdydigital.com
+    apiUrl: https://backend-qa.aima.dxdydigital.com
+    credentialsFile: credentials.singapore.csv
+    courses:
+      A:
+        courseId: d4734ea0-f3fd-44c9-a1e0-7a758e10cf57
+        moduleIndex: 0
+      B:
+        courseId: 6df2750f-6741-4b81-ad23-c42adb3cf19e
+        moduleIndex: 0
+      C:
+        courseId: ""
+        moduleIndex: 0
+  tokyo:
+    label: Tokyo
+    baseUrl: https://qa-tokyo.aima.vsoneworld.com
+    apiUrl: https://backend-qa-tokyo.aima.vsoneworld.com
+    credentialsFile: credentials.tokyo.csv
+    courses:
+      A:
+        courseId: ""
+        moduleIndex: 0
+      B:
+        courseId: ""
+        moduleIndex: 0
+      C:
+        courseId: ""
+        moduleIndex: 0
 
-credentialsFile: credentials.csv
-students: 30
+scenarios:
+  M1:
+    description: 30 concurrent individual Mentor sessions
+    groups:
+      - { count: 30, mode: mentor }
+  I1:
+    description: 30 learners in the same classroom (course A, module 1)
+    groups:
+      - { count: 30, mode: instructor, course: A }
+  I2:
+    description: 30 learners across 3 courses (10 each)
+    groups:
+      - { count: 10, mode: instructor, course: A }
+      - { count: 10, mode: instructor, course: B }
+      - { count: 10, mode: instructor, course: C }
+  X1:
+    description: Instructor and Mentor at the same time
+    groups:
+      - { count: 5, mode: instructor, course: A }
+      - { count: 5, mode: instructor, course: B }
+      - { count: 20, mode: mentor }
+  SMOKE:
+    description: 1 instructor learner + 1 mentor learner
+    groups:
+      - { count: 1, mode: instructor, course: A }
+      - { count: 1, mode: mentor }
+
+questionsFile: questions.csv
+firstQuestionAfterSeconds: 30
+questionIntervalSeconds: { min: 30, max: 120 }
+answerTimeoutSeconds: 120
 
 rampUpSeconds: 60
 sessionMinutes: 10
 statsIntervalSeconds: 5
 
-questionsPerStudent: 1
-questionStartAfterSeconds: 60
-answerTimeoutSeconds: 180
-questions:
-  - What is the difference between IaaS and PaaS?
-  - What does consumption-based pricing mean?
-  - Can you explain the shared responsibility model?
-  - What is the difference between public and private cloud?
-  - What is high availability in the cloud?
-  - What is a hybrid cloud?
-  - Why is scalability important in the cloud?
-  - What is SaaS? Give an example.
-
 leaveMode: close
-
 headless: true
-avatarTimeoutSeconds: 90
 lectureStartTimeoutSeconds: 120
+avatarTimeoutSeconds: 90
 resultsDir: results

@@ -1,0 +1,16 @@
+id,length,text
+S01,short,Can you summarise this topic?
+S02,short,Why is this important?
+S03,short,Can you give me an example?
+S04,short,What is the key takeaway here?
+S05,short,How is this used in practice?
+M01,medium,Can you explain the main idea of what we are covering in simpler words?
+M02,medium,What are the most common mistakes learners make with this topic?
+M03,medium,How does this topic connect to what we learned earlier in the course?
+M04,medium,Which part of this topic is most likely to come up in the certification exam?
+M05,medium,Can you give me a real-world example of how a company would apply this?
+L01,long,"I think I understand the general idea of this topic, but I am still a bit confused about how it works in a real organisation. Could you walk me through a realistic example step by step and explain why each step matters?"
+L02,long,"When I read about this topic I see a lot of new terms that sound similar to each other. Could you explain the most important terms, how they differ from each other, and give me a simple way to remember the difference?"
+L03,long,"If I had to explain this topic to my manager who is not technical, what would be the best way to describe it in a few sentences, and what benefits or risks should I highlight so that they can make a good decision?"
+L04,long,"I am preparing for the exam and I want to make sure I really understand this topic rather than just memorising it. What questions should I be able to answer, and can you check my understanding by explaining the reasoning behind them?"
+L05,long,"Our team is considering using what we are learning here in an upcoming project, but some colleagues are worried about cost and complexity. What should we think about before deciding, and what would you recommend we look at first?"

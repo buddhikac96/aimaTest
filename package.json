@@ -1,18 +1,22 @@
 {
   "name": "aima-ai-session-loadtest",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "commonjs",
   "scripts": {
+    "typecheck": "tsc -p .",
     "test": "playwright test",
-    "smoke": "cross-env STUDENTS=1 SESSION_MINUTES=2 RAMP_UP_SECONDS=0 QUESTIONS_PER_STUDENT=1 playwright test",
+    "smoke:instructor": "cross-env SCENARIO=I1 MAX_STUDENTS=1 SESSION_MINUTES=2 RAMP_UP_SECONDS=0 FIRST_QUESTION_AFTER_SECONDS=15 QUESTION_INTERVAL_MIN=30 QUESTION_INTERVAL_MAX=40 playwright test && node scripts/report.mjs",
+    "smoke:mentor": "cross-env SCENARIO=M1 MAX_STUDENTS=1 SESSION_MINUTES=2 RAMP_UP_SECONDS=0 FIRST_QUESTION_AFTER_SECONDS=10 QUESTION_INTERVAL_MIN=30 QUESTION_INTERVAL_MAX=40 playwright test && node scripts/report.mjs",
+    "load": "playwright test && node scripts/report.mjs",
     "report": "node scripts/report.mjs",
-    "load": "playwright test && node scripts/report.mjs"
+    "compare": "node scripts/compare.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.49.0",
     "@types/node": "^22.10.0",
     "cross-env": "^7.0.3",
+    "typescript": "^5.9.3",
     "yaml": "^2.6.1"
   }
 }
